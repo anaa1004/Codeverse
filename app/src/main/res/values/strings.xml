@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Codeverse</string>
+
+    <string name="about">About</string>
+    <string name="share">Share</string>
+
+    <string name="developer_name">Febriana Tri H.</string>
+    <string name="developer_email">febrianatri428@gmail.com</string>
 </resources>

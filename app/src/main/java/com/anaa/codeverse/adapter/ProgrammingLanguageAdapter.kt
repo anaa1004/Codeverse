@@ -1,11 +1,13 @@
 package com.anaa.codeverse.adapter
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.anaa.codeverse.DetailActivity
 import com.anaa.codeverse.R
 import com.anaa.codeverse.data.ProgrammingLanguage
 
@@ -34,6 +36,26 @@ class ProgrammingLanguageAdapter(
         holder.tvName.text = language.name
         holder.tvDeveloper.text = language.developer
         holder.tvCategory.text = language.category
+
+        holder.itemView.setOnClickListener {
+
+            val intent = Intent(
+                holder.itemView.context,
+                DetailActivity::class.java
+            )
+
+            intent.putExtra("NAME", language.name)
+            intent.putExtra("DEVELOPER", language.developer)
+            intent.putExtra("RELEASE_YEAR", language.releaseYear)
+            intent.putExtra("TYPING", language.typing)
+            intent.putExtra("PARADIGM", language.paradigm)
+            intent.putExtra("CATEGORY", language.category)
+            intent.putExtra("DESCRIPTION", language.description )
+            intent.putExtra("IMAGE", language.imageResId)
+
+            holder.itemView.context.startActivity(intent)
+
+        }
 
     }
 
